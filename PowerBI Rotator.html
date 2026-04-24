@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Power BI Rotator</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#000; overflow:hidden; }
+iframe {
+  width:100vw; height:100vh; border:none;
+  position:absolute; top:0; left:0;
+  transition:opacity 0.6s ease;
+}
+#f2 { opacity:0; }
+#badge {
+  position:absolute; bottom:14px; right:18px;
+  background:rgba(0,0,0,0.55); color:rgba(255,255,255,0.7);
+  font-family:sans-serif; font-size:12px;
+  padding:4px 10px; border-radius:6px;
+  z-index:99; pointer-events:none;
+}
+#bar {
+  position:absolute; bottom:0; left:0; height:3px;
+  background:rgba(255,255,255,0.35); z-index:99;
+}
+</style>
+</head>
+<body>
+
+<iframe id="f1" src="https://app.powerbi.com/groups/me/apps/a5617a85-48c6-4f08-8648-56fa0a1236f9/reports/e40046ba-fa11-4301-bdb4-2c034f26d59b/96e70b04cc751b5c0d0a?ctid=f25493ae-1c98-41d7-8a33-0be75f5fe603&experience=power-bi" frameborder="0" allowfullscreen="true"></iframe>
+<iframe id="f2" src="https://app.powerbi.com/groups/me/apps/a5617a85-48c6-4f08-8648-56fa0a1236f9/reports/e40046ba-fa11-4301-bdb4-2c034f26d59b/c864d94ab2d51c780d3f?ctid=f25493ae-1c98-41d7-8a33-0be75f5fe603&experience=power-bi" frameborder="0" allowfullscreen="true"></iframe>
+<div id="badge">Widok 1</div>
+<div id="bar" style="width:0%"></div>
+
+<script>
+const slajdy = [
+  { id: 'f1', nazwa: 'Widok 1' },
+  { id: 'f2', nazwa: 'Widok 2' }
+];
+
+const CZAS_MS = 60 * 1000; // zmień 60 na inną liczbę sekund
+
+let idx = 0;
+let start = Date.now();
+
+function przelacz() {
+  const prev = slajdy[idx].id;
+  idx = (idx + 1) % slajdy.length;
+  const next = slajdy[idx].id;
+  document.getElementById(prev).style.opacity = 0;
+  document.getElementById(next).style.opacity = 1;
+  document.getElementById('badge').textContent = slajdy[idx].nazwa;
+  start = Date.now();
+}
+
+setInterval(przelacz, CZAS_MS);
+
+function animBar() {
+  const elapsed = Date.now() - start;
+  const pct = Math.min((elapsed / CZAS_MS) * 100, 100);
+  document.getElementById('bar').style.width = pct + '%';
+  requestAnimationFrame(animBar);
+}
+animBar();
+</script>
+
+</body>
+</html>
